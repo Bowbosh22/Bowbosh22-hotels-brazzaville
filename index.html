@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léon Hotel et Hôtel de la Paix, Brazzaville — Deux adresses, un même accueil</title>
-<link rel="canonical" href="https://bowbosh22.github.io/Bowbosh22-hotels-brazzaville/">
+<link rel="canonical" href="https://bowbosh22.github.io/hotels-brazzaville/">
 <meta name="description" content="Deux hôtels à Brazzaville : Léon Hotel (centre-ville, piscine) et Hôtel de la Paix (Poto-Poto). Choisissez votre hôtel et réservez.">
 <meta name="theme-color" content="#0b1118">
 <style>
@@ -13,39 +13,37 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{background:#141b22;color:#f3efe6;font:500 1rem/1.5 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
-.top{text-align:center;padding:clamp(1.6rem,6vh,3.4rem) 1rem clamp(1.4rem,4vh,2.6rem)}
+.top{text-align:center;padding:clamp(1rem,3vh,2rem) 1rem clamp(1rem,3vh,1.8rem)}
 .brand{display:inline-flex;align-items:center;gap:.7rem;font:700 .85rem Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .brand img{height:1.9rem;width:auto}
 .top p{margin:1.3rem 0 0;font:700 .72rem Montserrat,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9c4cf}
-.top h1{margin:1rem auto 0;max-width:16em;font:400 clamp(1.9rem,5.2vw,3.6rem)/1.15 Georgia,"Times New Roman",serif}
-.doors{flex:1;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:1850px;margin:0 auto;padding:0 clamp(0rem,3.6vw,4.4rem)}
-.door{all:unset;cursor:pointer;position:relative;display:block;min-height:clamp(300px,52vh,560px);overflow:hidden;perspective:1200px;background:#05080c;isolation:isolate;transition:opacity .6s,filter .6s}
+.top h1{margin:.8rem auto 0;max-width:20em;font:400 clamp(1.6rem,3.6vw,2.6rem)/1.15 Georgia,"Times New Roman",serif}
+.doors{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:clamp(1rem,4vw,3.5rem);width:100%;padding:0 1rem}
+.door{all:unset;cursor:pointer;position:relative;display:block;width:min(44vw,400px,calc((100vh - 20rem)*.714));aspect-ratio:3/4.2;overflow:hidden;perspective:1200px;background:#05080c;isolation:isolate;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:opacity .35s,filter .35s}
 .door:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-.door:first-child{border-right:1px solid rgba(255,255,255,.12)}
 .view,.leaf{position:absolute;top:0;bottom:0;display:block}
-.view{inset:0;transition:transform 1.5s cubic-bezier(.5,0,.2,1);transform:scale(1.03)}
-.view.leon{background:radial-gradient(80% 80% at 50% 55%,#fff1c8 0%,#d9b25a 42%,#4a3410 100%)}
-.view.paix{background:radial-gradient(80% 80% at 50% 55%,#eefad6 0%,#86c45f 42%,#123f1f 100%)}
-.view img{position:absolute;left:50%;top:48%;height:34%;width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 16px rgba(0,0,0,.35))}
-.leaf{width:50.2%;background-image:var(--img);background-size:200% 100%;background-repeat:no-repeat;transition:transform 1.35s cubic-bezier(.55,.05,.25,1);backface-visibility:hidden}
+.view{inset:0;transition:transform .7s cubic-bezier(.4,0,.2,1);transform:scale(1.03)}
+.view.leon{background:#0b1626 url(apercu-leon.jpg) center/cover no-repeat}
+.view.paix{background:#0b1626 url(apercu-paix.jpg) center/cover no-repeat}
+.leaf{width:50.2%;background-image:var(--img);background-size:200% 100%;background-repeat:no-repeat;transition:transform .6s cubic-bezier(.5,0,.2,1);backface-visibility:hidden}
 .leaf.l{left:0;transform-origin:left center;background-position:left center}
 .leaf.r{right:0;transform-origin:right center;background-position:right center}
 .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,20,.25),rgba(8,14,20,.6))}
 .door.leon{--img:url(leon.jpg)}.door.paix{--img:url(paix.jpg)}
-.cap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1.2rem;transition:opacity .5s,transform .8s;pointer-events:none}
+.cap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1.2rem;transition:opacity .25s,transform .5s;pointer-events:none}
 .cap .city{font:700 .7rem Montserrat,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e6edf3}
 .cap b{font:400 clamp(1.7rem,4.2vw,3.5rem)/1.1 Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.cap .d{max-width:23em;color:#eaf0f5;font-size:clamp(.88rem,1.4vw,1.1rem);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.cap .d{max-width:16em;color:#eaf0f5;font-size:clamp(.88rem,1.4vw,1.1rem);text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .cap .go{margin-top:.8rem;color:#fff;font-size:1.05rem;border-bottom:2px solid #d9b25a;padding-bottom:.2rem}
 @media (hover:hover){.door:hover .leaf.l{transform:rotateY(-7deg)}.door:hover .leaf.r{transform:rotateY(7deg)}.door:hover .view{transform:scale(1.08)}}
 body.go .door:not(.pick){opacity:.1;filter:blur(3px);pointer-events:none}
 .door.pick .leaf.l{transform:rotateY(-112deg)}.door.pick .leaf.r{transform:rotateY(112deg)}
-.door.pick .view{transform:scale(1.25)}
+.door.pick .view{transform:scale(1.1)}
 .door.pick .cap{opacity:0;transform:scale(1.08)}
-.fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease;z-index:9}
+.fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:9}
 .fade.on{opacity:1}
 .foot{text-align:center;color:#7b8794;font-size:.78rem;padding:1.4rem 1rem 1.6rem}
-@media (max-width:700px){.doors{grid-template-columns:1fr;padding:0}.door{min-height:36vh}.door:first-child{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media (max-width:700px){.doors{gap:.7rem;padding:0 .7rem}.door{width:46vw}.cap{padding:.6rem;gap:.45rem}.cap .d{display:none}.cap b{font-size:1.3rem}.cap .city{font-size:.58rem;letter-spacing:.2em}.cap .go{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.leaf,.view,.door,.fade,.cap{transition:none!important}}
 </style>
 </head>
@@ -54,11 +52,11 @@ body.go .door:not(.pick){opacity:.1;filter:blur(3px);pointer-events:none}
 
 <main class="doors" id="doors">
   <a class="door leon" href="leon/" aria-label="Entrer dans le Léon Hotel, centre-ville, avec piscine">
-    <span class="view leon"><img src="logo-leon.png" alt=""></span><span class="leaf l"></span><span class="leaf r"></span>
+    <span class="view leon"></span><span class="leaf l"></span><span class="leaf r"></span>
     <span class="cap"><span class="city">Centre-ville</span><b>Léon Hotel</b><span class="d">Chambres, piscine, restaurant et bar au cœur de Brazzaville.</span><span class="go">Entrer</span></span>
   </a>
   <a class="door paix" href="paix/" aria-label="Entrer dans l'Hôtel de la Paix, Poto-Poto">
-    <span class="view paix"><img src="logo-paix.png" alt=""></span><span class="leaf l"></span><span class="leaf r"></span>
+    <span class="view paix"></span><span class="leaf l"></span><span class="leaf r"></span>
     <span class="cap"><span class="city">Poto-Poto</span><b>Hôtel de la Paix</b><span class="d">Chambres, restaurant, bar et pâtisserie à Poto-Poto.</span><span class="go">Entrer</span></span>
   </a>
 </main>
@@ -72,8 +70,8 @@ body.go .door:not(.pick){opacity:.1;filter:blur(3px);pointer-events:none}
     var href=d.getAttribute('href');
     if(reduce){location.href=href;return}
     document.body.classList.add('go');d.classList.add('pick');
-    setTimeout(function(){document.getElementById('fade').classList.add('on')},1100);
-    setTimeout(function(){location.href=href},1750);
+    setTimeout(function(){document.getElementById('fade').classList.add('on')},520);
+    setTimeout(function(){location.href=href},900);
   });
   window.addEventListener('pageshow',function(e){if(e.persisted){go=false;document.body.classList.remove('go');document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('pick')});document.getElementById('fade').classList.remove('on')}});
 })();
