@@ -4,76 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Léon Hotel et Hôtel de la Paix, Brazzaville — Deux adresses, un même accueil</title>
-<link rel="canonical" href="https://bowbosh22.github.io/hotels-brazzaville/">
+<link rel="canonical" href="https://bowbosh22.github.io/Bowbosh22-hotels-brazzaville/">
 <meta name="description" content="Deux hôtels à Brazzaville : Léon Hotel (centre-ville, piscine) et Hôtel de la Paix (Poto-Poto). Choisissez votre hôtel et réservez.">
 <meta name="theme-color" content="#0b1118">
 <style>
 @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:300;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Playfair;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:300;src:url(fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{background:#141b22;color:#f3efe6;font:500 1rem/1.5 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
-.top{text-align:center;padding:clamp(1rem,3vh,2rem) 1rem clamp(1rem,3vh,1.8rem)}
-.brand{display:inline-flex;align-items:center;gap:.7rem;font:700 .85rem Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.brand img{height:1.9rem;width:auto}
-.top p{margin:1.3rem 0 0;font:700 .72rem Montserrat,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9c4cf}
-.top h1{margin:.8rem auto 0;max-width:20em;font:400 clamp(1.6rem,3.6vw,2.6rem)/1.15 Georgia,"Times New Roman",serif}
-.doors{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:clamp(1rem,4vw,3.5rem);width:100%;padding:0 1rem}
-.door{all:unset;cursor:pointer;position:relative;display:block;width:min(44vw,400px,calc((100vh - 20rem)*.714));aspect-ratio:3/4.2;overflow:hidden;perspective:1200px;background:#05080c;isolation:isolate;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:opacity .35s,filter .35s}
-.door:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-.view,.leaf{position:absolute;top:0;bottom:0;display:block}
-.view{inset:0;transition:transform .7s cubic-bezier(.4,0,.2,1);transform:scale(1.03)}
-.view.leon{background:#0b1626 url(apercu-leon.jpg) center/cover no-repeat}
-.view.paix{background:#0b1626 url(apercu-paix.jpg) center/cover no-repeat}
-.leaf{width:50.2%;background-image:var(--img);background-size:200% 100%;background-repeat:no-repeat;transition:transform .6s cubic-bezier(.5,0,.2,1);backface-visibility:hidden}
-.leaf.l{left:0;transform-origin:left center;background-position:left center}
-.leaf.r{right:0;transform-origin:right center;background-position:right center}
-.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,20,.25),rgba(8,14,20,.6))}
-.door.leon{--img:url(leon.jpg)}.door.paix{--img:url(paix.jpg)}
-.cap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1.2rem;transition:opacity .25s,transform .5s;pointer-events:none}
-.cap .city{font:700 .7rem Montserrat,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e6edf3}
-.cap b{font:400 clamp(1.7rem,4.2vw,3.5rem)/1.1 Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.cap .d{max-width:16em;color:#eaf0f5;font-size:clamp(.88rem,1.4vw,1.1rem);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.cap .go{margin-top:.8rem;color:#fff;font-size:1.05rem;border-bottom:2px solid #d9b25a;padding-bottom:.2rem}
-@media (hover:hover){.door:hover .leaf.l{transform:rotateY(-7deg)}.door:hover .leaf.r{transform:rotateY(7deg)}.door:hover .view{transform:scale(1.08)}}
-body.go .door:not(.pick){opacity:.1;filter:blur(3px);pointer-events:none}
-.door.pick .leaf.l{transform:rotateY(-112deg)}.door.pick .leaf.r{transform:rotateY(112deg)}
-.door.pick .view{transform:scale(1.1)}
-.door.pick .cap{opacity:0;transform:scale(1.08)}
-.fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:9}
-.fade.on{opacity:1}
-.foot{text-align:center;color:#7b8794;font-size:.78rem;padding:1.4rem 1rem 1.6rem}
-@media (max-width:700px){.doors{gap:.7rem;padding:0 .7rem}.door{width:46vw}.cap{padding:.6rem;gap:.45rem}.cap .d{display:none}.cap b{font-size:1.3rem}.cap .city{font-size:.58rem;letter-spacing:.2em}.cap .go{font-size:.9rem}}
-@media (prefers-reduced-motion:reduce){.leaf,.view,.door,.fade,.cap{transition:none!important}}
+body{background:#130c07;color:#f3e9d8;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow-x:hidden;--gold:#e6cfa3;--tf:Playfair,Georgia,serif;--tw:400;--tt:none;--ts:clamp(1.5rem,2.8vw,2.7rem);--tl:0;--bf:Jost,system-ui,sans-serif;font:400 1rem/1.5 var(--bf)}
+body.b{--tf:Playfair,Georgia,serif;--tw:400;--tt:none;--ts:clamp(2rem,3.8vw,3.6rem);--tl:0;--gold:#f6efe2}
+body.c{--tf:Jost,system-ui,sans-serif;--tw:300;--tt:uppercase;--ts:clamp(1.6rem,2.8vw,2.6rem);--tl:.22em;--gold:#f4dcae}
+.top{position:fixed;top:clamp(1rem,3vh,1.8rem);left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:.7rem;pointer-events:none}
+.top img{height:2.3rem;width:auto}
+.split{position:fixed;inset:0;display:flex}
+.panel{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;min-width:0;cursor:pointer;overflow:hidden;display:block;transition:flex .9s cubic-bezier(.65,0,.25,1)}
+.panel:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.ph{position:absolute;inset:0;background:var(--img) var(--pos,50%) 55%/cover no-repeat;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.pw{display:block}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,13,4,.72),rgba(26,13,4,.1) 45%,transparent 70%),linear-gradient(180deg,rgba(20,10,3,.78),rgba(20,10,3,.35) 22%,transparent 38%)}
+.txt{position:absolute;left:0;right:0;bottom:0;z-index:2;display:block;padding:0 clamp(1.4rem,4vw,4.2rem) clamp(3.2rem,9vh,5rem);transition:opacity .3s}
+.eye{display:flex;align-items:center;gap:.8rem;font:400 .7rem var(--bf);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);opacity:.9}
+.eye::after{content:"";width:2.2rem;height:1px;background:var(--gold);opacity:.6}
+.txt h2{margin:.7rem 0 .5rem;font:700 clamp(1.5rem,3vw,2.8rem)/1.15 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbf7ef;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.txt p{margin:0 0 .5rem;max-width:24em;color:#f3e8d4;font:300 clamp(.95rem,1.2vw,1.1rem)/1.5 var(--bf)}
+.adr{display:block;margin:.2rem 0 1.4rem;font:300 .8rem var(--bf);letter-spacing:.04em;color:#eadcc2;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:.8rem;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:.75rem 1.5rem;font:400 .72rem var(--bf);letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:background .3s,color .3s}
+.panel.leon .btn{--c:#1a8f33;--d:#12702a}.panel.paix .btn{--c:#2a62c4;--d:#1d4a9c}.btn{background:var(--c);color:#fff!important;border-color:var(--c)!important;font-weight:400;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.btn svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:1.5}
+.mid{position:fixed;left:50%;top:9.5rem;bottom:0;width:1px;background:rgba(255,255,255,.55);z-index:4;pointer-events:none}
+.knob{position:absolute;left:50%;top:calc(50% - 4.75rem);width:3.4rem;height:3.4rem;transform:translate(-50%,-50%);border-radius:50%;background:rgba(10,14,20,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.knob svg{width:.9rem;height:.9rem;stroke:#fff;fill:none;stroke-width:2}
+.foot{position:fixed;top:clamp(4rem,9vh,5.2rem);left:0;right:0;z-index:5;text-align:center;font:400 clamp(1.15rem,2.1vw,1.9rem)/1.2 Playfair,Georgia,serif;letter-spacing:.01em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);pointer-events:none;padding:0 1rem}
+@media (hover:hover){.panel:hover .ph{transform:scale(1.05)}.panel:hover .btn{background:var(--d);color:#fff!important;border-color:var(--d)!important}}
+.fade{position:fixed;inset:0;background:#130c07;opacity:0;pointer-events:none;transition:opacity .35s;z-index:9}.fade.on{opacity:1}
+body.go .mid,body.go .top,body.go .foot{opacity:0;transition:opacity .3s}body.go .panel:not(.pick){flex:.0001}body.go .panel:not(.pick) .txt{opacity:0}body.go .panel.pick{flex:40}body.go .panel.pick .txt{opacity:0}body.go .panel.pick .ph{transform:scale(1.4);transition:transform 1s cubic-bezier(.5,0,.2,1)}body.go .panel.pick::after{opacity:0;transition:opacity .6s}
+@media (max-width:700px){.split{flex-direction:column}.mid{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}.knob{transform:translate(-50%,-50%) rotate(90deg)}.txt{padding-bottom:1.4rem}.txt p,.adr{display:none}.txt h2{font-size:1.9rem;margin:.5rem 0 .7rem}.btn{padding:.55rem 1.1rem}.top img{height:1.6rem}.foot{font-size:1.05rem;top:3.6rem}}
+@media (prefers-reduced-motion:reduce){.ph,.fade,.txt,.panel{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><span class="brand"><img src="logo-leon.png" alt=""><img src="logo-paix.png" alt=""></span><p>Brazzaville, République du Congo</p><h1>Deux adresses à Brazzaville, un même accueil.</h1></header>
-
-<main class="doors" id="doors">
-  <a class="door leon" href="leon/" aria-label="Entrer dans le Léon Hotel, centre-ville, avec piscine">
-    <span class="view leon"></span><span class="leaf l"></span><span class="leaf r"></span>
-    <span class="cap"><span class="city">Centre-ville</span><b>Léon Hotel</b><span class="d">Chambres, piscine, restaurant et bar au cœur de Brazzaville.</span><span class="go">Entrer</span></span>
+<div class="top"><img src="logo-leon.png" alt=""><img src="logo-paix.png" alt=""></div>
+<main class="split" id="split">
+  <a class="panel leon" href="leon/" style="--img:url(p_l.jpg);--pos:62%" aria-label="Entrer dans le Léon Hotel">
+    <span class="pw"><span class="ph"></span></span>
+    <span class="txt"><h2>Léon Hotel</h2><span class="adr">Avenue du Colonel Bisset, CL7 Centre-ville</span><span class="btn">Découvrir <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></span>
   </a>
-  <a class="door paix" href="paix/" aria-label="Entrer dans l'Hôtel de la Paix, Poto-Poto">
-    <span class="view paix"></span><span class="leaf l"></span><span class="leaf r"></span>
-    <span class="cap"><span class="city">Poto-Poto</span><b>Hôtel de la Paix</b><span class="d">Chambres, restaurant, bar et pâtisserie à Poto-Poto.</span><span class="go">Entrer</span></span>
+  <a class="panel paix" href="paix/" style="--img:url(p_r.jpg);--pos:85%" aria-label="Entrer dans l'Hôtel de la Paix">
+    <span class="pw"><span class="ph"></span></span>
+    <span class="txt"><h2>Hôtel de la Paix</h2><span class="adr">46 rue Yakomas, Poto-Poto</span><span class="btn">Découvrir <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></span>
   </a>
+  <div class="mid" id="mid"><span class="knob"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
 </main>
-<p class="foot">Deux hôtels, une même direction</p>
+<p class="foot">Deux adresses à Brazzaville, un même accueil.</p>
 <div class="fade" id="fade"></div>
 <script>
 (function(){
-  var go=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  document.getElementById('doors').addEventListener('click',function(e){
-    var d=e.target.closest('.door');if(!d||go)return;e.preventDefault();go=true;
+  var q=location.search.match(/s=([abc])/);if(q&&q[1]!=='a')document.body.classList.add(q[1]);
+    var go=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.getElementById('split').addEventListener('click',function(e){
+    var d=e.target.closest('.panel');if(!d||go)return;e.preventDefault();go=true;
     var href=d.getAttribute('href');
     if(reduce){location.href=href;return}
     document.body.classList.add('go');d.classList.add('pick');
-    setTimeout(function(){document.getElementById('fade').classList.add('on')},520);
-    setTimeout(function(){location.href=href},900);
+    setTimeout(function(){document.getElementById('fade').classList.add('on')},750);
+    setTimeout(function(){location.href=href},1100);
   });
-  window.addEventListener('pageshow',function(e){if(e.persisted){go=false;document.body.classList.remove('go');document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('pick')});document.getElementById('fade').classList.remove('on')}});
+  addEventListener('pageshow',function(e){if(e.persisted){go=false;document.body.classList.remove('go');document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('pick')});document.getElementById('fade').classList.remove('on')}});
 })();
 </script>
 </body>
