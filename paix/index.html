@@ -2,7 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script src="prep.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:site_name" content="Hôtel de la Paix">
 <title>Hôtel de la Paix Brazzaville — Chambres, restaurant et bar</title>
@@ -39,16 +38,19 @@
     <div><p class="mono">Contact</p><a href="reservation.html#reserver">Demande de réservation</a><span>46 rue Yakomas, Poto-Poto<br>Brazzaville, République du Congo</span></div>
   </div>
 </div>
-<section class="hero">
-  <img class="bg" src="hero.jpg" alt="">
+<section class="hero has-video">
+  <img class="bg" src="videos/poster.jpg" alt="">
+  <video class="bg on" id="heroV" autoplay muted loop playsinline preload="metadata" poster="videos/poster.jpg" aria-hidden="true"><source src="videos/hero.webm" type="video/webm"><source src="videos/hero.mp4" type="video/mp4"></video>
+  <script>(function(){var v=document.getElementById("heroV");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.remove()}})();</script>
   <div class="inner">
     <p class="mono">Brazzaville · Poto-Poto</p>
     <h1>Hôtel de la Paix</h1>
     <p class="lead">Votre hôtel de haut standing à proximité de chez vous.</p>
     <p><a class="btn inv" href="chambres.html">Voir les chambres</a></p>
-    <p class="cue mono" aria-hidden="true">Défiler ↓</p>
+    <button type="button" class="hpause" id="heroP" aria-label="Mettre la vidéo en pause" title="Pause">Pause</button>
   </div>
 </section>
+<script>(function(){var v=document.getElementById("heroV"),b=document.getElementById("heroP");if(!b)return;if(!v||!document.body.contains(v)){b.remove();return}b.addEventListener("click",function(){var p=v.paused;if(p){v.play()}else{v.pause()}b.classList.toggle("is-paused",!p);b.setAttribute("aria-label",p?"Mettre la vidéo en pause":"Relancer la vidéo");b.textContent=p?"Pause":"Lecture";b.title=b.textContent})})();</script>
 <main id="main">
 <section class="sec collage-sec">
   <div class="collage wrap">
